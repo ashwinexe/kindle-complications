@@ -1,0 +1,15 @@
+**/config.lua
+**/.feed_token
+**/.feed.json
+.env*
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+._*
+*.epub
+*.sdr/
+out/
+state/
+inbox/
+dist/
