@@ -65,6 +65,6 @@ Exit KOReader before USB changes. Back up the installed folder, then copy update
 
 ## Credits and licence
 
-Inspired by a friend's Kindle reading-list skill. Built for [KOReader](https://github.com/koreader/koreader). Independent of Amazon.
+Inspired by [Kaiwalya Koparkar’s Kindle Daily](https://github.com/kaiwalyakoparkar/kindle-daily-skill). Built for [KOReader](https://github.com/koreader/koreader). Independent of Amazon.
 
 Code is licensed under [AGPL-3.0-only](LICENSE). The bundled Inter font subsets are by the Inter Project Authors and distributed under the [SIL Open Font License](complications.koplugin/fonts/OFL.txt). Weather icons use KOReader's installed symbol font.
