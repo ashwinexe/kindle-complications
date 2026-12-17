@@ -62,3 +62,19 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual(z.read("mimetype"), b"application/epub+zip")
                 for name in z.namelist()[1:]:
                     ET.fromstring(z.read(name))
+
+    def test_pushed_terminal_text_needs_explicit_consent(self):
+        for value in (False, None, "false", 1, True):
+            with self.subTest(text=value):
+                session = {"label": "atlas", "state": "working", "lines": ["PRIVATE"], "detail": "PRIVATE"}
+                if value is not None:
+                    session["text"] = value
+                body = {"rex": {"sessions": [session]}}
+                cleaned = feed.clean_push(body)
+                self.assertNotIn("PRIVATE", json.dumps(cleaned))
+                allowed = feed.clean_push(body, allow_text=True)["sessions"][0]
+                self.assertEqual(allowed["label"], "atlas")
+                self.assertEqual(allowed["state"], "working")
+                self.assertIs(allowed["text"], value is True)
+                self.assertEqual(allowed["detail"], "PRIVATE" if value is True else "")
+                self.assertEqual(allowed["lines"], ["PRIVATE"] if value is True else [])

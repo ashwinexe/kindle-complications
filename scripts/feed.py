@@ -260,16 +260,19 @@ def document(parts, pushed=None):
     return doc
 
 
-def clean_push(body):
+def clean_push(body, *, allow_text=False):
     """What another Mac pushed, cut down to the fields and sizes the Kindle expects."""
     sessions = []
     for s in ((body.get("rex") or {}).get("sessions") or [])[:20]:
+        include_text = allow_text and s.get("text") is True
+        lines = (s.get("lines") or []) if include_text else []
         sessions.append({
             "label": str(s.get("label") or "session")[:40], "host": str(s.get("host") or "")[:40],
             "state": s.get("state") if s.get("state") in RANK else "idle",
-            "agent": str(s.get("agent") or "")[:20], "detail": str(s.get("detail") or "")[:60],
-            "panes": max(1, min(99, int(s.get("panes") or 1))), "text": bool(s.get("text", True)),
-            "lines": [str(ln)[:200] for ln in (s.get("lines") or [])][-PANE_LINES:]})
+            "agent": str(s.get("agent") or "")[:20],
+            "detail": str(s.get("detail") or "")[:60] if include_text else "",
+            "panes": max(1, min(99, int(s.get("panes") or 1))), "text": include_text,
+            "lines": [str(ln)[:200] for ln in lines[-PANE_LINES:]]})
     meters = [{"label": str(m["label"])[:40], "pct": max(0, min(100, int(m["pct"])))}
               for m in (body.get("usage") or [])[:12] if m.get("label") and m.get("pct") is not None]
     return {"sessions": sessions, "usage": meters}
@@ -322,7 +325,7 @@ def token():
     return value
 
 
-def serve(bind, port, parts, allow_push):
+def serve(bind, port, parts, allow_push, allow_push_text=False):
     want = ("Bearer " + token()).encode()
     for part in parts.values():  # warm up so the first request has something
         part.get()
@@ -356,7 +359,7 @@ def serve(bind, port, parts, allow_push):
                 if not 0 < size <= 512 * 1024:
                     return self.reply(413, {"error": "too large"})
                 body = json.loads(self.rfile.read(size))
-                host, theirs = str(body["host"])[:40], clean_push(body)
+                host, theirs = str(body["host"])[:40], clean_push(body, allow_text=allow_push_text)
                 json.dumps([host, theirs], ensure_ascii=False, allow_nan=False).encode()  # must be servable
             except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
                 return self.reply(400, {"error": "bad body"})
@@ -400,8 +403,11 @@ def main():
     ap.add_argument("--rex-server", action="append", default=[], help="also read a named Rex host")
     ap.add_argument("--text", action="store_true", help="include terminal contents and details in Rex data")
     ap.add_argument("--allow-push", action="store_true", help="accept authenticated updates from another host")
+    ap.add_argument("--allow-push-text", action="store_true", help="accept explicitly shared terminal text from push clients")
     ap.add_argument("--to", help="server base URL for push mode")
     a = ap.parse_args()
+    if a.allow_push_text and (a.mode != "serve" or not a.allow_push):
+        ap.error("--allow-push-text requires serve --allow-push")
     if a.mode == "init":
         token()
         return
@@ -417,7 +423,7 @@ def main():
     if a.rex:
         parts["rex"] = Cached("rex", lambda: rex_sessions([None] + a.rex_server, a.text), 15, wait=5)
     if a.mode == "serve":
-        return serve(a.bind, a.port, parts, a.allow_push)
+        return serve(a.bind, a.port, parts, a.allow_push, a.allow_push_text)
     if a.mode == "push":
         if not a.to or not parts:
             ap.error("push needs --to and at least one of --rex or --usage")

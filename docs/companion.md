@@ -30,7 +30,7 @@ python3 scripts/feed.py serve --bind 0.0.0.0 --usage --rex
 - `--usage` calls the installed, configured CodexBar CLI. Only provider labels, usage windows, percentages and resets are collected.
 - `--rex` reads local Rex session names, host names and process information. It inspects pane contents on the host to infer state. No keystrokes are sent. Use `--rex-server LABEL` for additional configured Rex hosts.
 - `--text` with `--rex` includes recent terminal lines and prompt details. These may contain sensitive text and are cached on the Kindle. Leave this off unless you intend to share that content.
-- For another computer, add `--allow-push` to the server. Securely copy the same `.feed_token` to the second checkout and run `python3 scripts/feed.py push --to http://companion.local:8377 --usage --rex`. This sends data every 30 seconds. Each sender controls its own `--text` flag. Entries expire after ten minutes without a push.
+- For another computer, add `--allow-push` to the server. Securely copy the same `.feed_token` to the second checkout and run `python3 scripts/feed.py push --to http://companion.local:8377 --usage --rex`. This sends data every 30 seconds. The server drops pushed terminal lines and prompt details by default. To share them, enable `--allow-push-text` alongside `--allow-push` on the server and `--text` on the sender. Only enable this if you trust every sender with the shared token. Entries expire after ten minutes without a push.
 
 <p align="center"><img src="images/rex.png" width="45%" alt="Read-only Rex pane displaying fictional map project output with terminal text enabled"></p>
 
