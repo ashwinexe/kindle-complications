@@ -8,9 +8,9 @@ A home screen for [KOReader](https://github.com/koreader/koreader). Pick up your
 
 [Use this template](https://github.com/ashwinexe/kindle-complications/generate) · [Install](#install) · [Set up with an agent](#set-up-with-an-agent) · [Build a tile](docs/development.md)
 
-<img src="docs/images/modular.png" alt="Modular face with a clock, weather, reading stack and two developer tiles" width="31%"> &nbsp; <img src="docs/images/date.png" alt="Date face with a monthly calendar over a large day number" width="31%"> &nbsp; <img src="docs/images/offline.png" alt="Offline Modular face showing this week, a personal note and year progress" width="31%">
+<img src="docs/images/modular-demo.jpg" alt="A Kindle on a wooden stand displaying the Modular face with the forecast, reading stack and developer tiles" width="48%"> &nbsp; <img src="docs/images/date-demo.jpg" alt="The same Kindle displaying the Date face with a monthly calendar and three tiles" width="48%">
 
-*Modular · Date · Modular offline*
+*Modular and Date on a Kindle Paperwhite. Both photos were edited with AI to show sample data.*
 
 </div>
 
@@ -35,6 +35,14 @@ For guided local setup, run `python3 scripts/setup.py --interactive` **before** 
 
 ## Make it yours
 
+<div align="center">
+
+<img src="docs/images/modular.png" alt="Modular face with a clock, weather, reading stack and two developer tiles" width="31%"> &nbsp; <img src="docs/images/date.png" alt="Date face with a monthly calendar over a large day number" width="31%"> &nbsp; <img src="docs/images/offline.png" alt="Offline Modular face showing this week, a personal note and year progress" width="31%">
+
+*Modular · Date · Modular offline*
+
+</div>
+
 | Gesture | What happens |
 | --- | --- |
 | Swipe sideways | Switch between Modular and Date |
@@ -53,7 +61,7 @@ For guided local setup, run `python3 scripts/setup.py --interactive` **before** 
 
 <p align="center"><img src="docs/images/stack.png" alt="Reading stack with minutes and progress" width="31%"> &nbsp; <img src="docs/images/picker.png" alt="Long press menu for changing tiles" width="31%"> &nbsp; <img src="docs/images/sleep.png" alt="Sleep calendar showing the current day" width="31%"></p>
 
-**Live tiles** are optional. The [Python companion](docs/companion.md) can fetch a forecast from [Open-Meteo](https://open-meteo.com/), read CodexBar usage or show read-only Rex sessions. Each source is opt-in. Terminal text has its own switch. The gallery uses fictional data rendered in KOReader.
+**Live tiles** are optional. The [Python companion](docs/companion.md) can fetch a forecast from [Open-Meteo](https://open-meteo.com/), read CodexBar usage or show read-only Rex sessions. Each source is opt-in. Terminal text has its own switch. The emulator screenshots use sample data.
 
 ## Build a complication
 
